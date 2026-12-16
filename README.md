@@ -99,8 +99,3 @@ tests/
   test_pipeline.py   checks on synthetic data with known answers
 ```
 
-## Next steps
-
-- Replace the proxy with real consensus estimates if available.
-- Add weather (heating degree days) as a demand control.
-- Extend the monitor to European gas storage (GIE AGSI+) and the TTF curve.
