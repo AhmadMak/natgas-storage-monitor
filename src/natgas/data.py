@@ -21,6 +21,8 @@ from pathlib import Path
 import pandas as pd
 import requests
 
+from .features import NYMEX_BDAY
+
 API_ROOT = "https://api.eia.gov/v2"
 RAW_DIR = Path(__file__).resolve().parents[2] / "data" / "raw"
 
@@ -97,9 +99,16 @@ def load_storage(start: str = "2010-01-01", refresh: bool = False) -> pd.Series:
     return _cached("storage_l48", STORAGE, start, refresh).rename("storage")
 
 
+def drop_holiday_rows(prices: pd.DataFrame) -> pd.DataFrame:
+    """Remove rows dated on exchange holidays. EIA has some of these in 2014, 2018
+    and 2019; they repeat the previous close and would create false 0% returns."""
+    trading_days = pd.date_range(prices.index.min(), prices.index.max(), freq=NYMEX_BDAY)
+    return prices[prices.index.isin(trading_days)]
+
+
 def load_futures(start: str = "2010-01-01", refresh: bool = False) -> pd.DataFrame:
     """Daily front (c1) and second (c2) month Henry Hub futures prices."""
     c1 = _cached("futures_c1", FUTURES["c1"], start, refresh).rename("c1")
     c2 = _cached("futures_c2", FUTURES["c2"], start, refresh).rename("c2")
     prices = pd.concat([c1, c2], axis=1).dropna()
-    return prices[(prices > 0).all(axis=1)]
+    return drop_holiday_rows(prices[(prices > 0).all(axis=1)])

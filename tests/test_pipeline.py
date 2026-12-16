@@ -10,7 +10,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from natgas import features, models
+from natgas import data, features, models
 from natgas.run import run
 
 RNG = np.random.default_rng(7)
@@ -107,3 +107,9 @@ def test_monitor_never_shows_stale_prices(market, tmp_path):
 def test_expiry_dates_skip_exchange_holidays(delivery, expiry):
     start = pd.Timestamp(delivery) - pd.DateOffset(months=1)
     assert pd.Timestamp(expiry) in features.last_trading_days(start, pd.Timestamp(delivery))
+
+
+def test_holiday_price_rows_are_dropped():
+    days = pd.to_datetime(["2018-11-21", "2018-11-22", "2018-11-23"])  # 22 Nov = Thanksgiving
+    prices = pd.DataFrame({"c1": [4.451, 4.451, 4.308], "c2": [4.477, 4.477, 4.3]}, index=days)
+    assert list(data.drop_holiday_rows(prices).index) == [days[0], days[2]]

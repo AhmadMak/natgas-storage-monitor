@@ -17,6 +17,8 @@ All data comes from the free [EIA Open Data API](https://www.eia.gov/opendata/):
 | NYMEX Henry Hub futures, contract 1 (front month) | `RNGC1` | Daily |
 | NYMEX Henry Hub futures, contract 2 (second month) | `RNGC2` | Daily |
 
+The futures series include 20 rows dated on exchange holidays (2014, 2018 and 2019) that only repeat the previous close. These are removed when the data is loaded.
+
 ## Method
 
 **Seasonal norm.** Storage has a strong yearly cycle, so each week is compared with the same ISO week in the *previous five years* only (no look-ahead).
@@ -42,7 +44,7 @@ Run the pipeline to generate the latest results in `outputs/`:
 
 ### Headline findings
 
-Across 479 weekly storage reports from January 2015 to March 2024, storage levels help explain the shape of the futures curve: each 1% of storage above the 5-year average goes with a front-minus-second-month spread about 0.12 percentage points lower (t = -6.09, p < 0.001), as the theory of storage predicts. Storage surprises, however, show no statistically significant link with the front-month return on report day: the coefficient per +10 Bcf is +0.005% across all weeks (p = 0.87). The injection-season estimate has the expected negative sign (-0.118%, p = 0.11) and the withdrawal-season estimate does not (+0.033%, p = 0.38), but neither can be distinguished from zero. One likely reason is that the 5-year average change is a weak proxy for the analyst consensus that the market trades on.
+Across 479 weekly storage reports from January 2015 to March 2024, storage levels help explain the shape of the futures curve: each 1% of storage above the 5-year average goes with a front-minus-second-month spread about 0.12 percentage points lower (t = -6.09, p < 0.001), as the theory of storage predicts. Storage surprises, however, show no statistically significant link with the front-month return on report day: the coefficient per +10 Bcf is +0.007% across all weeks (p = 0.83). The injection-season estimate has the expected negative sign (-0.111%, p = 0.13) and the withdrawal-season estimate does not (+0.035%, p = 0.36), but neither can be distinguished from zero. One likely reason is that the 5-year average change is a weak proxy for the analyst consensus that the market trades on.
 
 ![Front-minus-second-month futures spread against storage deviation from the 5-year average, with a downward-sloping fit](outputs/storage_vs_curve_spread.png)
 
